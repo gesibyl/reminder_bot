@@ -6,7 +6,7 @@ from telegram.ext import Application, CommandHandler, MessageHandler, filters, C
 from parser import parse_time
 import storage
 
-TOKEN = "9039672818:AAEyr_k3n9yKAcmmygfyDb87hhsd1cRq0-8"
+from config import TOKEN
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
