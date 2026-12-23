@@ -1,9 +1,11 @@
 import re
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+TZ = ZoneInfo("Europe/Moscow")
 
 def parse_time(text):
     text = text.lower().strip()
-    now = datetime.now()
+    now = datetime.now(TZ)
 
     m = re.search(r"через\s+(\d+)\s*(минут|минуту|минуты|час|часа|часов|день|дня|дней)", text)
     if m:

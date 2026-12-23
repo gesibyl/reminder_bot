@@ -6,6 +6,8 @@ from telegram.ext import Application, CommandHandler, MessageHandler, filters, C
 from parser import parse_time
 import storage
 import os
+from zoneinfo import ZoneInfo
+TZ = ZoneInfo("Europe/Moscow")
 
 TOKEN = os.getenv("BOT_TOKEN")
 
@@ -73,7 +75,7 @@ async def delete_reminder(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def check_reminders(app):
     while True:
-        now = datetime.now().strftime("%Y-%m-%d %H:%M")
+        now = datetime.now(TZ).strftime("%Y-%m-%d %H:%M")
         due = storage.get_due(now)
         for reminder_id, user_id, text in due:
             try:
